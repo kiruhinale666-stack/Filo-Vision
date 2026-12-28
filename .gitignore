@@ -1,35 +1,13 @@
-# Gradle files
 .gradle/
 build/
-.kotlin/
-
-# Local configuration file (sdk path, etc)
+app/build/
 local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
 *.iml
 .idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
-*.jks
+# The model is fetched and hash-verified at build time; do not commit the binary.
+app/src/main/assets/detect.tflite
+# Signing keys and local secrets: never commit
 *.keystore
-
-# Google Services (e.g. APIs or Firebase)
-google-services.json
-
-# Android Profiling
-*.hprof
+*.jks
+keystore.properties
+UPLOAD-GITHUB.md

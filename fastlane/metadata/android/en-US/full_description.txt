@@ -1,0 +1,11 @@
+Filo Vision turns an Android phone into an offline dashcam with on-device object detection.
+
+Features:
+* Portrait video recording in 3-minute loop segments
+* Photo button and in-app recording viewer
+* Boxes around people, cars, bicycles, motorcycles, buses and trucks
+* Close-object warning with vibration
+* Recordings saved locally in Movies/FiloVision; photos in Pictures/FiloVision
+* No network, accounts, ads, analytics or tracking
+
+Detection runs entirely on the phone with TensorFlow Lite. Filo Vision is a driver aid, not an autopilot and not a guarantee of safety. Object size is only a rough proximity estimate.

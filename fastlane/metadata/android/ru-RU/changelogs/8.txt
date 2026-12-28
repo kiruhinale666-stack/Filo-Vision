@@ -1,0 +1,1 @@
+First F-Droid package draft: offline dashcam, object detection, photo button and in-app recordings.

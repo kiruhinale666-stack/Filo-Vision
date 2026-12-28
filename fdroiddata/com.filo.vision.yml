@@ -1,0 +1,31 @@
+# Prepared for submission after the public upstream repository is published
+# and the author gives the final go-ahead. License chosen by the author: GPL-3.0.
+Categories:
+  - Multimedia
+  - Navigation
+License: GPL-3.0-or-later
+AuthorName: kiruhinale666-stack
+SourceCode: https://github.com/kiruhinale666-stack/Filo-Vision
+IssueTracker: https://github.com/kiruhinale666-stack/Filo-Vision/issues
+Changelog: https://github.com/kiruhinale666-stack/Filo-Vision/releases
+AutoName: Filo Vision
+
+RepoType: git
+Repo: https://github.com/kiruhinale666-stack/Filo-Vision.git
+
+Builds:
+  - versionName: 0.6.1
+    versionCode: 8
+    commit: v0.6.1
+    subdir: app
+    gradle:
+      - yes
+    # The model is not committed upstream. Gradle downloads the official
+    # TensorFlow ZIP during preBuild and verifies SHA-256 hashes.
+    # If F-Droid reviewers do not accept that download, ask them whether
+    # committing the Apache-2.0 model with scanignore is preferred instead.
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.6.1
+CurrentVersionCode: 8

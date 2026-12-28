@@ -1,0 +1,78 @@
+plugins { id 'com.android.application' }
+
+import java.security.MessageDigest
+
+def modelZipUrl = 'https://storage.googleapis.com/download.tensorflow.org/models/tflite/coco_ssd_mobilenet_v1_1.0_quant_2018_06_29.zip'
+def modelZipSha256 = 'a809cd290b4d6a2e8a9d5dad076e0bd695b8091974e0eed1052b480b2f21b6dc'
+def detectSha256 = 'e4b118e5e4531945de2e659742c7c590f7536f8d0ed26d135abcfe83b4779d13'
+def labelSha256 = 'c7e79c855f73cbba9f33d649d60e1676eb0a974021a41696d1ac0d4b7f7e0211'
+def generatedAssets = layout.buildDirectory.dir('generated/filoVisionAssets')
+
+def sha256 = { File f ->
+    def digest = MessageDigest.getInstance('SHA-256')
+    f.withInputStream { input ->
+        byte[] buffer = new byte[8192]
+        int read
+        while ((read = input.read(buffer)) != -1) digest.update(buffer, 0, read)
+    }
+    digest.digest().collect { String.format('%02x', it) }.join()
+}
+
+tasks.register('fetchFiloVisionModel') {
+    description = 'Downloads the Apache-2.0 SSD MobileNet COCO model and verifies SHA-256 hashes.'
+    outputs.dir(generatedAssets)
+    doLast {
+        File outDir = generatedAssets.get().asFile
+        outDir.mkdirs()
+        File zip = new File(layout.buildDirectory.get().asFile, 'downloads/coco_ssd_mobilenet_v1_1.0_quant_2018_06_29.zip')
+        zip.parentFile.mkdirs()
+        if (!zip.exists() || sha256(zip) != modelZipSha256) {
+            new URL(modelZipUrl).withInputStream { input -> zip.withOutputStream { output -> output << input } }
+        }
+        if (sha256(zip) != modelZipSha256) throw new GradleException('Model ZIP SHA-256 mismatch')
+        copy { from zipTree(zip); into outDir; include 'detect.tflite', 'labelmap.txt' }
+        if (sha256(new File(outDir, 'detect.tflite')) != detectSha256) throw new GradleException('detect.tflite SHA-256 mismatch')
+        if (sha256(new File(outDir, 'labelmap.txt')) != labelSha256) throw new GradleException('labelmap.txt SHA-256 mismatch')
+    }
+}
+
+android {
+    namespace 'com.filo.vision'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.filo.vision'
+        minSdk 26
+        targetSdk 34
+        versionCode 8
+        versionName '0.6.1'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [generatedAssets.get().asFile]
+        }
+    }
+
+    packaging {
+        resources.excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+    }
+}
+
+tasks.named('preBuild').configure { dependsOn(tasks.named('fetchFiloVisionModel')) }
+
+dependencies {
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+}

@@ -1,0 +1,1 @@
+Offline dashcam with on-device object detection
