@@ -1,0 +1,1 @@
+Build fix for F-Droid: added Gradle wrapper checksum (distributionSha256Sum). No app changes.
